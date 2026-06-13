@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="apple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="KittyPlanner — Your calming daily companion" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>KittyPlanner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Onboarding -->
+  <div id="onboarding" class="onboarding hidden">
+    <div class="onboarding-card">
+      <div class="onboarding-logo">
+        <div class="kitty-logo-svg">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="38" fill="var(--accent-soft)"/>
+            <ellipse cx="40" cy="46" rx="20" ry="18" fill="white" stroke="var(--border)" stroke-width="1.5"/>
+            <polygon points="25,20 30,35 20,33" fill="white" stroke="var(--border)" stroke-width="1.5"/>
+            <polygon points="55,20 60,33 50,35" fill="white" stroke="var(--border)" stroke-width="1.5"/>
+            <ellipse cx="27" cy="22" rx="3" ry="5" fill="var(--accent)"/>
+            <ellipse cx="53" cy="22" rx="3" ry="5" fill="var(--accent)"/>
+            <circle cx="35" cy="44" r="3" fill="#222"/>
+            <circle cx="45" cy="44" r="3" fill="#222"/>
+            <ellipse cx="40" cy="50" rx="2" ry="1.5" fill="var(--accent)"/>
+            <line x1="28" y1="47" x2="20" y2="45" stroke="#aaa" stroke-width="1"/>
+            <line x1="28" y1="49" x2="20" y2="49" stroke="#aaa" stroke-width="1"/>
+            <line x1="52" y1="47" x2="60" y2="45" stroke="#aaa" stroke-width="1"/>
+            <line x1="52" y1="49" x2="60" y2="49" stroke="#aaa" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="onboarding-title">KittyPlanner</h1>
+      <p class="onboarding-sub">Your calm, beautiful daily companion</p>
+      <div class="onboarding-steps">
+        <div class="step active" data-step="0">
+          <div class="step-icon">🌸</div>
+          <h3>Track your day</h3>
+          <p>Prayers, habits, tasks — all in one serene space.</p>
+        </div>
+        <div class="step" data-step="1">
+          <div class="step-icon">✨</div>
+          <h3>Stay motivated</h3>
+          <p>Streaks, progress rings, and gentle reminders keep you going.</p>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-icon">🎨</div>
+          <h3>Make it yours</h3>
+          <p>Beautiful themes, dark mode, and full customization.</p>
+        </div>
+      </div>
+      <div class="onboarding-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <button class="btn-primary" id="onboarding-next">Continue</button>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="app">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="app-logo" id="logo-btn">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+            <circle cx="18" cy="18" r="17" fill="var(--accent-soft)"/>
+            <ellipse cx="18" cy="21" rx="9" ry="8" fill="white" stroke="var(--border)" stroke-width="1"/>
+            <polygon points="11,9 13,16 9,15" fill="white" stroke="var(--border)" stroke-width="1"/>
+            <polygon points="25,9 27,15 23,16" fill="white" stroke="var(--border)" stroke-width="1"/>
+            <ellipse cx="12" cy="10" rx="1.5" ry="2.5" fill="var(--accent)"/>
+            <ellipse cx="24" cy="10" rx="1.5" ry="2.5" fill="var(--accent)"/>
+            <circle cx="15.5" cy="20" r="1.5" fill="#222"/>
+            <circle cx="20.5" cy="20" r="1.5" fill="#222"/>
+            <ellipse cx="18" cy="23" rx="1" ry="0.8" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <div class="greeting" id="greeting">Good morning</div>
+          <div class="header-date" id="header-date"></div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="live-clock" id="live-clock"></div>
+        <button class="icon-btn" id="search-btn" title="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="icon-btn" id="settings-btn" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-bar-wrap hidden" id="search-bar-wrap">
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Search tasks…" autocomplete="off" />
+        <button class="search-close" id="search-close">✕</button>
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="tab-btn" data-tab="editor">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span>Editor</span>
+      </button>
+    </nav>
+
+    <!-- Tab Content -->
+    <main class="tab-content">
+
+      <!-- HOME TAB -->
+      <div class="tab-panel active" id="tab-home">
+        <!-- Progress Ring + Quote -->
+        <div class="progress-section">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct" id="ring-pct">0%</span>
+              <span class="ring-label">today</span>
+            </div>
+          </div>
+          <div class="quote-wrap">
+            <p class="motivational-quote" id="motivational-quote"></p>
+            <span class="quote-author" id="quote-author"></span>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid" id="cards-grid">
+
+          <!-- Namaz Card -->
+          <div class="card namaz-card" data-card="namaz">
+            <div class="card-header">
+              <span class="card-icon">🕌</span>
+              <span class="card-title">Namaz</span>
+              <span class="card-badge" id="namaz-badge">0/5</span>
+            </div>
+            <div class="namaz-grid" id="namaz-grid">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tilawat Card -->
+          <div class="card tilawat-card" data-card="tilawat">
+            <div class="card-header">
+              <span class="card-icon">📖</span>
+              <span class="card-title">Tilawat</span>
+              <span class="streak-chip" id="tilawat-streak">🔥 0</span>
+            </div>
+            <div class="tilawat-body">
+              <div class="big-checkbox" id="tilawat-check" role="checkbox" tabindex="0" aria-label="Mark Tilawat done">
+                <div class="check-inner"></div>
+              </div>
+              <div class="tilawat-text">
+                <span class="til-label">Daily Quran</span>
+                <span class="til-sub" id="tilawat-streak-text">Keep your streak alive</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workout Card -->
+          <div class="card small-card" data-card="workout">
+            <div class="card-header">
+              <span class="card-icon">💪</span>
+              <span class="card-title">Workout</span>
+            </div>
+            <div class="check-row">
+              <div class="big-checkbox" id="workout-check" role="checkbox" tabindex="0" aria-label="Mark Workout done">
+                <div class="check-inner"></div>
+              </div>
+              <span class="check-label">Done today</span>
+            </div>
+          </div>
+
+          <!-- Study Card -->
+          <div class="card small-card" data-card="study">
+            <div class="card-header">
+              <span class="card-icon">📚</span>
+              <span class="card-title">Study</span>
+            </div>
+            <div class="check-row">
+              <div class="big-checkbox" id="study-check" role="checkbox" tabindex="0" aria-label="Mark Study done">
+                <div class="check-inner"></div>
+              </div>
+              <span class="check-label">Done today</span>
+            </div>
+          </div>
+
+          <!-- Today's Tasks Card -->
+          <div class="card tasks-card" data-card="tasks">
+            <div class="card-header">
+              <span class="card-icon">✅</span>
+              <span class="card-title">Today's Tasks</span>
+              <button class="card-add-btn" id="quick-add-task" title="Add task">+</button>
+            </div>
+            <div class="tasks-list" id="tasks-list">
+              <!-- populated by JS -->
+            </div>
+            <div class="tasks-empty hidden" id="tasks-empty">
+              <span>No tasks yet — add one above ✨</span>
+            </div>
+          </div>
+
+          <!-- More Habits Card -->
+          <div class="card habits-card" data-card="habits">
+            <div class="card-header">
+              <span class="card-icon">🎯</span>
+              <span class="card-title">Habits</span>
+            </div>
+            <div class="habits-list" id="habits-list">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- EDITOR TAB -->
+      <div class="tab-panel" id="tab-editor">
+        <div class="editor-wrap">
+          <div class="editor-sections">
+
+            <!-- Section Tabs -->
+            <div class="editor-tabs">
+              <button class="etab active" data-etab="tasks">Tasks</button>
+              <button class="etab" data-etab="namaz">Namaz</button>
+              <button class="etab" data-etab="habits">Habits</button>
+              <button class="etab" data-etab="categories">Categories</button>
+            </div>
+
+            <!-- Tasks Editor -->
+            <div class="epanel active" id="epanel-tasks">
+              <div class="epanel-header">
+                <h3>Manage Tasks</h3>
+                <button class="btn-accent" id="add-task-btn">+ New Task</button>
+              </div>
+              <div class="editor-list" id="editor-tasks-list"></div>
+            </div>
+
+            <!-- Namaz Editor -->
+            <div class="epanel" id="epanel-namaz">
+              <div class="epanel-header">
+                <h3>Namaz Schedule</h3>
+              </div>
+              <div class="editor-list" id="editor-namaz-list"></div>
+            </div>
+
+            <!-- Habits Editor -->
+            <div class="epanel" id="epanel-habits">
+              <div class="epanel-header">
+                <h3>Daily Habits</h3>
+                <button class="btn-accent" id="add-habit-btn">+ New Habit</button>
+              </div>
+              <div class="editor-list" id="editor-habits-list"></div>
+            </div>
+
+            <!-- Categories Editor -->
+            <div class="epanel" id="epanel-categories">
+              <div class="epanel-header">
+                <h3>Categories</h3>
+                <button class="btn-accent" id="add-cat-btn">+ New</button>
+              </div>
+              <div class="editor-list" id="editor-cats-list"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay hidden" id="settings-overlay">
+    <div class="modal" id="settings-modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close" id="settings-close">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <div class="settings-section">
+          <div class="settings-label">🎨 Theme</div>
+          <div class="theme-grid" id="theme-grid">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">⏰ Clock Format</div>
+          <div class="toggle-row">
+            <span>24-hour clock</span>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-24h" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">🎞 Animations</div>
+          <div class="toggle-row">
+            <span>Enable animations</span>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-anim" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">🔔 Notifications</div>
+          <div class="toggle-row">
+            <span>Enable reminders</span>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-notif" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <span>Sound on check</span>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-sound" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">💾 Data</div>
+          <div class="data-btns">
+            <button class="btn-secondary" id="export-btn">Export JSON</button>
+            <button class="btn-secondary" id="import-btn">Import JSON</button>
+            <button class="btn-danger" id="reset-btn">Reset All</button>
+          </div>
+          <input type="file" id="import-file" accept=".json" class="hidden" />
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">📱 Platform Info</div>
+          <div class="platform-info">
+            <p>KittyPlanner v1.0.0</p>
+            <p>Schema v3 · Auto-save enabled</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Add/Edit Modal -->
+  <div class="modal-overlay hidden" id="task-modal-overlay">
+    <div class="modal" id="task-modal">
+      <div class="modal-header">
+        <h2 id="task-modal-title">New Task</h2>
+        <button class="modal-close" id="task-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="text-input" id="task-name-input" placeholder="Task name…" maxlength="80" />
+        <div class="input-row">
+          <select class="select-input" id="task-priority">
+            <option value="normal">Normal</option>
+            <option value="high">High Priority</option>
+            <option value="low">Low</option>
+          </select>
+          <select class="select-input" id="task-category">
+            <option value="">No category</option>
+          </select>
+        </div>
+        <div class="input-row">
+          <input type="time" class="text-input" id="task-reminder" placeholder="Reminder time" />
+          <input type="color" class="color-input" id="task-color" value="#ff6b9d" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="task-cancel">Cancel</button>
+          <button class="btn-primary" id="task-save">Save Task</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Habit Add/Edit Modal -->
+  <div class="modal-overlay hidden" id="habit-modal-overlay">
+    <div class="modal" id="habit-modal">
+      <div class="modal-header">
+        <h2 id="habit-modal-title">New Habit</h2>
+        <button class="modal-close" id="habit-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="text-input" id="habit-name-input" placeholder="Habit name…" maxlength="60" />
+        <div class="emoji-row" id="habit-emoji-picker">
+          <span class="emoji-opt selected" data-emoji="🎯">🎯</span>
+          <span class="emoji-opt" data-emoji="🎮">🎮</span>
+          <span class="emoji-opt" data-emoji="🎬">🎬</span>
+          <span class="emoji-opt" data-emoji="📺">📺</span>
+          <span class="emoji-opt" data-emoji="🏃">🏃</span>
+          <span class="emoji-opt" data-emoji="🎵">🎵</span>
+          <span class="emoji-opt" data-emoji="✍️">✍️</span>
+          <span class="emoji-opt" data-emoji="🧘">🧘</span>
+          <span class="emoji-opt" data-emoji="💧">💧</span>
+          <span class="emoji-opt" data-emoji="🌿">🌿</span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="habit-cancel">Cancel</button>
+          <button class="btn-primary" id="habit-save">Save Habit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
